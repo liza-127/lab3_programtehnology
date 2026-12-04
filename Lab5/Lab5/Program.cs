@@ -1,4 +1,4 @@
-﻿namespace Lab5
+namespace Lab5
 {
     internal class Program
     {
@@ -9,22 +9,27 @@
             IPic p1 = new Picproxy("cat.jpg");
             IPic p2 = new Picproxy("dog.jpg");
 
-
+            Console.WriteLine(Bigpic.loads);
             Console.WriteLine("oбъекты создал пока ничего не грузилось");
             p1.Show();
+            Console.WriteLine(Bigpic.loads);
             p1.Show();
-
+            Console.WriteLine(Bigpic.loads);
             p2.Show();
+            Console.WriteLine(Bigpic.loads);
 
             //адаптер
             Console.WriteLine("адаптер");
-            OldCharger oldch = new OldCharger();
-            ICharge ch = new ChargerAdapter(oldch);
-            ch.Charge();
 
+            IReader reader = new Reader();
+            Console.WriteLine(reader.Read("Анна Каренина"));      // читаю Анна Каренина
+
+            IReader readerInLibrary = new Adapter(new Library());
+            Console.WriteLine(readerInLibrary.Read("Война и мир")); // выдана книга №101
 
             //мост
             Console.WriteLine("мост");
+
             IDevice sam = new Samsung();
             IDevice lg = new LG();
 
@@ -45,21 +50,21 @@
 //proxy
 interface IPic
 {
-
     void Show();
 }
 
 class Bigpic : IPic
 {
-    string name;
+    protected string name;
+    public static int loads = 0; // счетчик загрузок
 
 
     public Bigpic(string n)
     {
-
         name = n;
 
         Console.WriteLine("загружаем картинку " + name + "...");
+        loads++;
     }
 
     public void Show()
@@ -72,8 +77,8 @@ class Bigpic : IPic
 
 class Picproxy : IPic
 {
-    string name;
-    Bigpic realpic;
+   private string name;
+    private Bigpic realpic;
 
     public Picproxy(string n)
     {
@@ -94,47 +99,65 @@ class Picproxy : IPic
 }
 
 
-
-
 //adapter
-interface ICharge
+
+interface IReader
 {
-    void Charge();
+    string Read(string book); 
 }
-
-class OldCharger
+class Reader : IReader
 {
-    public void OldCharge()
+    public string Read(string book)
     {
+        return "читаю " + book; //книга по названию читается
+    }
+}
+// Когда читатель говорит "прочитай такую-то книгу", переходник находит её номер в каталоге и просит библиотеку выдать по номеру.
+class Library
+{
+    Dictionary<string, int> catalog = new()
+    {
+        ["Война и мир"] = 101,
+        ["Преступление и наказание"] = 102
+    };
 
-        Console.WriteLine("заряжаем старым проводом ");
+    public string Nomer(int id) //принимает номер 
+    {
+        return "выдана книга №" + id;
+    }
+    public int Poisknomera(string title) 
+    {
+        return catalog[title]; //ищем номер по названию 
+    }
+}
+// переходник 
+class Adapter : IReader
+{
+    Library library;
+
+    public Adapter(Library lib)
+    {
+        library = lib;
+    }
+
+    public string Read(string book)
+    {
+        int id = library.Poisknomera(book);  // название становится номером
+        return library.Nomer(id); // выводим так как нашли под каким номером находится
     }
 }
 
-class ChargerAdapter : ICharge
-{
-    OldCharger old;
-
-    public ChargerAdapter(OldCharger o)
-    {
-        old = o;
-    }
-
-    public void Charge()
-    {
-        Console.WriteLine("ипользуем переходник ");
-        old.OldCharge();
-    }
-}
 
 
 //bridge
+
+//теливизоры 
 interface IDevice
 {
     void On();
     void SetCh(int ch);
 }
-
+// Samsung и LG ничего не знают о пультах. Они не зависят от Remote. Зависимость идёт только в одну сторону: пульт знает про IDevice, телевизор про пульт — нет.
 class Samsung : IDevice
 {
     public void On()
@@ -161,10 +184,10 @@ class LG : IDevice
         Console.WriteLine("LG канал " + ch);
     }
 }
-
+// пульты
 abstract class Remote
 {
-    protected IDevice dev;
+    protected IDevice dev; // мост 
 
     public Remote(IDevice d)
     {
@@ -199,8 +222,6 @@ class SimpleRemote : Remote
 
 
 }
-
-
 
 class SmartRemote : Remote
 {
