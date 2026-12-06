@@ -1,0 +1,15 @@
+C:\Users\ПК\source\repos\oop.laba\oop.laba\bin\Debug\net8.0\oop.laba.exe
+C:\Users\ПК\source\repos\oop.laba\oop.laba\bin\Debug\net8.0\oop.laba.deps.json
+C:\Users\ПК\source\repos\oop.laba\oop.laba\bin\Debug\net8.0\oop.laba.runtimeconfig.json
+C:\Users\ПК\source\repos\oop.laba\oop.laba\bin\Debug\net8.0\oop.laba.dll
+C:\Users\ПК\source\repos\oop.laba\oop.laba\bin\Debug\net8.0\oop.laba.pdb
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.AssemblyInfoInputs.cache
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.AssemblyInfo.cs
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.csproj.CoreCompileInputs.cache
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.sourcelink.json
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.dll
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\refint\oop.laba.dll
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.pdb
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\oop.laba.genruntimeconfig.cache
+C:\Users\ПК\source\repos\oop.laba\oop.laba\obj\Debug\net8.0\ref\oop.laba.dll
